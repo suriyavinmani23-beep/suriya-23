@@ -1,27 +1,46 @@
 
-/*
-    Welcome to your first dbt model!
-    Did you know that you can also configure models directly within SQL files?
-    This will override configurations stated in dbt_project.yml
+-- customers.sql
+-- Sample dbt model
 
-    Try changing "table" to "view" below
-*/
+SELECT
+    1 AS CUSTOMER_ID,
+    'Suriya' AS CUSTOMER_NAME,
+    'Chennai' AS CITY,
+    'Tamil Nadu' AS STATE,
+    'India' AS COUNTRY
 
-{{ config(materialized='table') }}
+UNION ALL
 
-with source_data as (
+SELECT
+    2,
+    'Arun',
+    'Bangalore',
+    'Karnataka',
+    'India'
 
-    select 1 as id
-    union all
-    select null as id
+UNION ALL
 
-)
+SELECT
+    3,
+    'Kumar',
+    'Hyderabad',
+    'Telangana',
+    'India'
 
-select *
-from source_data
+UNION ALL
 
-/*
-    Uncomment the line below to remove records with null `id` values
-*/
+SELECT
+    4,
+    'Priya',
+    'Mumbai',
+    'Maharashtra',
+    'India'
 
--- where id is not null
+UNION ALL
+
+SELECT
+    5,
+    'Divya',
+    'Coimbatore',
+    'Tamil Nadu',
+    'India'

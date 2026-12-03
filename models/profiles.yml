@@ -1,0 +1,14 @@
+sales_dbt_project:
+  target: dev
+
+  outputs:
+    dev:
+      type: snowflake
+      account: YOUR_ACCOUNT
+      user: YOUR_USERNAME
+      password: YOUR_PASSWORD
+      role: YOUR_ROLE
+      warehouse: YOUR_WAREHOUSE
+      database: RAW_DB
+      schema: SALES
+      threads: 4
