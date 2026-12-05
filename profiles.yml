@@ -1,20 +1,15 @@
-gcp:
-  target: '{{ env_var("DBT_env","user_dev" )}}'
-  outputs:
-    user_dev:
-      host: genmab-com
-      http_path: '{{env_var("DBT_SQL_Server_path")}}'
-      catalog: non_gxp_com
-      schema: gsan
-      token: '{{ env_var("DBT_ENV_ Secret_Databricks_dev_token")}}'
-      threads: 40
-      type: databricks
-    prod:
-      auth_type: oauth
-      host: genmab-com
-      http_path: '{{env_var("DBT_SQL_Server_path")}}'
-      catalog: non_gxp_com
-      schema: gsan
-      client_id: '{{env_var("DBT_Databrick client_id")}}'
-      client_secret: '{{ env_var("Client secret")}}'
+realtime_sales_project:
+  target: bronze
 
+  outputs:
+    dev:
+      type: snowflake
+      account: NCMPXSF-CH11767
+      user: suriya23
+      password: YOUR_SNOUthayasuriyan@12345
+      role: Data Engineer
+      database: DBT_REALTIME_DB
+      warehouse: COMPUTE_WH
+      schema: DBT_BRONZE
+      threads: 4
+      client_session_keep_alive: false

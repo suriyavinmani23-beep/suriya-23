@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_orders
+
+    description: "Deduplicated customer orders"
+
+    columns:
+
+      - name: ORDER_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+
+      - name: ORDER_STATUS
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['COMPLETED', 'PENDING', 'CANCELLED']
