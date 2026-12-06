@@ -6,7 +6,7 @@ realtime_sales_project:
       type: snowflake
       account: NCMPXSF-CH11767
       user: suriya23
-      password: YOUR_SNOUthayasuriyan@12345
+      password: Uthayasuriyan@12345
       role: Data Engineer
       database: DBT_REALTIME_DB
       warehouse: COMPUTE_WH
