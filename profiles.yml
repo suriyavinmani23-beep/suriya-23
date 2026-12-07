@@ -1,0 +1,15 @@
+realtime_sales_project:
+  target: bronze
+
+  outputs:
+    dev:
+      type: snowflake
+      account: NCMPXSF-CH11767
+      user: suriya23
+      password: Uthayasuriyan@12345
+      role: Data Engineer
+      database: DBT_REALTIME_DB
+      warehouse: COMPUTE_WH
+      schema: DBT_BRONZE
+      threads: 4
+      client_session_keep_alive: false

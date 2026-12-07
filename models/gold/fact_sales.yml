@@ -1,0 +1,28 @@
+version: 2
+
+models:
+
+  - name: fact_sales
+
+    description: "Gold-level sales fact table for completed and successfully paid orders"
+
+    columns:
+
+      - name: ORDER_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+
+      - name: TOTAL_NET_AMOUNT
+        data_tests:
+          - not_null
+
+      - name: PAYMENT_STATUS
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['SUCCESS']

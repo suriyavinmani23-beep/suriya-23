@@ -1,0 +1,44 @@
+version: 2
+
+models:
+
+  - name: int_order_details
+
+    description: "Integrated order details combining customers, products, orders, items and payments"
+
+    columns:
+
+      - name: ORDER_ID
+        data_tests:
+          - not_null
+
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+
+      - name: ORDER_ITEM_ID
+        data_tests:
+          - not_null
+
+      - name: NET_AMOUNT
+        description: "Order item amount after discount"
+
+      - name: ORDER_CATEGORY
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - VALID_ORDER
+                  - ORDER_IN_PROGRESS
+                  - CANCELLED_ORDER
+                  - UNKNOWN_ORDER_STATUS
+
+      - name: PAYMENT_CATEGORY
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - PAID
+                  - PAYMENT_IN_PROGRESS
+                  - PAYMENT_FAILED
+                  - UNKNOWN_PAYMENT_STATUS

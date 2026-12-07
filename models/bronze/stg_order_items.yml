@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_order_items
+
+    description: "Standardized order item and sales amount records"
+
+    columns:
+
+      - name: ORDER_ITEM_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ORDER_ID
+        data_tests:
+          - not_null
+
+      - name: PRODUCT_ID
+        data_tests:
+          - not_null
+
+      - name: QUANTITY
+        data_tests:
+          - not_null

@@ -1,0 +1,17 @@
+SELECT
+
+    PAYMENT_ID,
+
+    ORDER_ID,
+
+    PAYMENT_DATE,
+
+    UPPER(TRIM(PAYMENT_METHOD)) AS PAYMENT_METHOD,
+
+    UPPER(TRIM(PAYMENT_STATUS)) AS PAYMENT_STATUS,
+
+    PAYMENT_AMOUNT,
+
+    CREATED_AT
+
+FROM {{ source('raw_sales', 'payments') }}
